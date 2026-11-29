@@ -1,5 +1,7 @@
 # Revenue at risk: a governed agent on Unity Catalog
 
+[![tests](https://github.com/alihanarica/uc-telco-revenue-at-risk/actions/workflows/tests.yml/badge.svg)](https://github.com/alihanarica/uc-telco-revenue-at-risk/actions/workflows/tests.yml)
+
 **Which network faults put the most enterprise revenue at risk right now, and what should operations do first?**
 
 A field prototype for telecom operators. It joins network incidents, SLA contracts and customer accounts in Unity Catalog, ranks open incidents by revenue at risk, and lets an agent propose the next action for each one. The agent reads only through governed SQL functions, and a person approves every proposal.
@@ -101,8 +103,8 @@ status           pending_approval
 ## Run it on Databricks
 
 1. Use Databricks Free Edition or any workspace with Unity Catalog and serverless compute.
-2. In the workspace, choose **Create > Git folder** and add `https://github.com/alihanarica/alihanarica`.
-3. Open `demos/uc-telco-revenue-at-risk/notebooks` and run notebooks 01 to 04 in order on serverless compute. Each notebook has a `catalog` widget; the default is `workspace`.
+2. In the workspace, choose **Create > Git folder** and add `https://github.com/alihanarica/uc-telco-revenue-at-risk`.
+3. Open `notebooks` and run notebooks 01 to 04 in order on serverless compute. Each notebook has a `catalog` widget; the default is `workspace`.
 4. Open `telco_gold.incident_exposure` in Catalog Explorer to see the lineage, tags, row filter and history.
 
 | Notebook | What it does |
@@ -115,7 +117,8 @@ status           pending_approval
 ## Run the tests locally
 
 ```bash
-cd demos/uc-telco-revenue-at-risk
+git clone https://github.com/alihanarica/uc-telco-revenue-at-risk.git
+cd uc-telco-revenue-at-risk
 pip install -r requirements.txt
 pytest -q                          # 12 tests
 cd src && python -m telco_rar.local 10
